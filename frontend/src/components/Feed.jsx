@@ -41,6 +41,12 @@ export default function Feed({ me }) {
   const update = (id, changes) =>
     setPosts((old) => old.map((p) => (p._id === id ? { ...p, ...changes } : p)));
 
+  // The composer's textarea is the first one on the page.
+  const newPost = () => {
+    document.querySelector("textarea")?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
     <Container maxWidth="sm" sx={{ px: 1.5, pt: 2, pb: 10 }}>
       <Stack spacing={2}>
@@ -65,7 +71,7 @@ export default function Feed({ me }) {
         {!loading && cursor && <Button onClick={() => load(cursor)}>Load more</Button>}
       </Stack>
       <Fab color="primary" aria-label="New post" sx={{ position: "fixed", right: 20, bottom: 20 }}
-        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
+        onClick={newPost}>
         <AddIcon />
       </Fab>
     </Container>
