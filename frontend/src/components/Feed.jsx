@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Alert, Button, Chip, CircularProgress, Container, Stack, Typography } from "@mui/material";
+import { Alert, Button, Chip, Container, Fab, Paper, Skeleton, Stack, Typography } from "@mui/material";
+import AddIcon from "@mui/icons-material/Add";
 import { api } from "../api";
 import CreatePost from "./CreatePost";
 import PostCard from "./PostCard";
@@ -41,7 +42,7 @@ export default function Feed({ me }) {
     setPosts((old) => old.map((p) => (p._id === id ? { ...p, ...changes } : p)));
 
   return (
-    <Container maxWidth="sm" sx={{ px: 1.5, py: 2 }}>
+    <Container maxWidth="sm" sx={{ px: 1.5, pt: 2, pb: 10 }}>
       <Stack spacing={2}>
         <CreatePost onCreated={(p) => (sort === "latest" ? setPosts((old) => [p, ...old]) : setSort("latest"))} />
         <Stack direction="row" spacing={1} sx={{ overflowX: "auto" }}>
@@ -52,12 +53,21 @@ export default function Feed({ me }) {
         </Stack>
         {posts.map((p) => <PostCard key={p._id} post={p} me={me} onChange={update} />)}
         {error && <Alert severity="error" action={<Button onClick={() => load(cursor)}>Retry</Button>}>{error}</Alert>}
-        {loading && <CircularProgress sx={{ alignSelf: "center" }} />}
+        {loading && [1, 2].map((n) => (
+          <Paper key={n} variant="outlined" sx={{ p: 2 }}>
+            <Skeleton width="40%" />
+            <Skeleton variant="rounded" height={160} />
+          </Paper>
+        ))}
         {!loading && !error && !posts.length && (
           <Typography textAlign="center" color="text.secondary">No posts yet. Create the first one.</Typography>
         )}
         {!loading && cursor && <Button onClick={() => load(cursor)}>Load more</Button>}
       </Stack>
+      <Fab color="primary" aria-label="New post" sx={{ position: "fixed", right: 20, bottom: 20 }}
+        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
+        <AddIcon />
+      </Fab>
     </Container>
   );
 }
