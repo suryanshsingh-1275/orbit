@@ -6,6 +6,7 @@ export default function AuthPage({ onAuth }) {
   const [signup, setSignup] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [show, setShow] = useState(false);
 
   const submit = async (e) => {
     e.preventDefault();
@@ -22,14 +23,17 @@ export default function AuthPage({ onAuth }) {
 
   return (
     <Container maxWidth="xs" sx={{ py: 8 }}>
-      <Typography variant="h3" fontWeight={800} mb={1}>Orbit</Typography>
-      <Typography color="text.secondary" mb={3}>Share what is on your mind.</Typography>
+      <Typography variant="h3" fontWeight={800} textAlign="center" mb={1}>Orbit</Typography>
+      <Typography color="text.secondary" textAlign="center" mb={3}>Share what is on your mind.</Typography>
       <Paper variant="outlined" sx={{ p: 3 }}>
         <Stack component="form" spacing={2} onSubmit={submit}>
           {error && <Alert severity="error">{error}</Alert>}
           {signup && <TextField name="username" label="Username" required />}
           <TextField name="email" type="email" label="Email" required />
-          <TextField name="password" type="password" label="Password" required />
+          <TextField name="password" type={show ? "text" : "password"} label="Password" required />
+          <Button size="small" sx={{ alignSelf: "flex-end" }} onClick={() => setShow(!show)}>
+            {show ? "Hide password" : "Show password"}
+          </Button>
           <Button type="submit" variant="contained" size="large" disabled={busy}>
             {busy ? "Please wait..." : signup ? "Sign up" : "Log in"}
           </Button>
